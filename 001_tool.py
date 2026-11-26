@@ -77,6 +77,10 @@ def set_reminder(content, timestamp):
 def run_tool(tool_name, tool_input):
     if tool_name == "get_curent_datetime":
         return get_curent_datetime(**tool_input)
+    elif tool_name == "add_duration_to_datetime":
+        return add_duration_to_datetime(**tool_input)
+    elif tool_name == "set_reminder":
+        return set_reminder(**tool_input)
     raise ValueError(f"Unknown tool: {tool_name}")
 
 
@@ -111,7 +115,15 @@ def run_tools(message):
 
 def run_conversation(messages):
     while True:
-        response = chat(messages, model=model, tools=[get_curent_datetime_schema])
+        response = chat(
+            messages,
+            model=model,
+            tools=[
+                get_curent_datetime_schema,
+                add_duration_to_datetime_schema,
+                set_reminder_schema,
+            ],
+        )
 
         add_assistant_message(messages, response)
         print(text_from_message(response))
@@ -223,7 +235,7 @@ messages = []
 
 add_user_message(
     messages,
-    "What the current time in HH:MM format? Also, what is the current time in SS format?",
+    "Set a reminder for my doctors appointment. Its 177 days after Jan 1st, 2050.",
 )
 
 run_conversation(messages)
