@@ -31,8 +31,9 @@ def chat(
     model=model,
     stop_sequences=None,
     tools=None,
+    max_tokens=1000,
 ):
-    params = {"model": model, "max_tokens": 1000, "messages": messages}
+    params = {"model": model, "max_tokens": max_tokens, "messages": messages}
 
     # SDK 1.0.0's create() has no temperature argument, so send it in the body
     if temperature is not None:
