@@ -166,11 +166,9 @@ store = VectorIndex()
 for embedding, chunk in zip(embeddings, chunks):
     store.add_vector(embedding, {"content": chunk})
 
-user_embedding = generate_embedding(
-    "What did the software engineering dept do last year?"
-)
+user_embedding = generate_embedding("What happened with INC-2023-Q4-011?")
 
-results = store.sear(user_embedding, 2)
+results = store.search(user_embedding, 2)
 
 for doc, distance in results:
     print(distance, "\n", doc["content"][0:200], "\n")
